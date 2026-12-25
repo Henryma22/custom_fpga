@@ -120,8 +120,9 @@ def main():
                                round(area, 2), round(masked, 2),
                                round(max(0, area - masked), 2)))
             masked = cell.intersection(power["In2.Cu"]).area
-            result.append((f"R{row + 1}C{col + 1}", "Power only (signal HOLD)", "L3",
-                           *cell.bounds, round(area, 2), round(masked, 2), 0.0))
+            result.append((f"R{row + 1}C{col + 1}", OWNERS[row][col][1], "L3",
+                           *cell.bounds, round(area, 2), round(masked, 2),
+                           round(max(0, area - masked), 2)))
     headers = ("cell", "owner", "layer", "x_min_mm", "y_min_mm", "x_max_mm", "y_max_mm",
                "cell_mm2", "power_zone_mm2", "signal_reserved_mm2_upper_bound")
     with (HERE / "reservations.csv").open("w", newline="") as out:
@@ -152,7 +153,7 @@ def main():
                                    if row["分区"] == source), 2) if source else None
                 writer.writerow((name, layer, "" if demand is None else demand, area,
                                  "" if demand is None else round(area - demand, 2),
-                                 "HOLD power plane; reroute legacy demand" if layer == "L3"
+                                 "CONDITIONAL: power/return and lane gate" if layer == "L3"
                                  else "STUDY ONLY; no validated capacity"))
 
     # A deliberate reject test: the tempting shortcut "move J11 down into the empty SE".
