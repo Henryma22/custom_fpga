@@ -1,0 +1,139 @@
+{
+  "sources": {
+    "schematic": "full-function-baseline/03_Schematic/XC7Z015_RevD/XC7Z015_RevD.enet",
+    "pcb": "global-replan/latest-preview/XC7Z015_RevD.kicad_pcb",
+    "drc": "global-replan/latest-preview/drc.json"
+  },
+  "scope": "pre-routing paper/geometry audit only, not an autorouter, native DRC, or SI sign-off",
+  "schematic_refs": 633,
+  "pcb_footprints": 638,
+  "u1_pin_mismatch_count": 41,
+  "u1_pin_mismatch_sample": [
+    [
+      "AA19",
+      "GPIO_A_45",
+      "GPIO_A_43"
+    ],
+    [
+      "AA20",
+      "GPIO_A_46",
+      "GPIO_A_44"
+    ],
+    [
+      "AB13",
+      "GPIO_A_11",
+      "GPIO_A_15"
+    ],
+    [
+      "AB14",
+      "GPIO_A_12",
+      "GPIO_A_16"
+    ],
+    [
+      "AB18",
+      "GPIO_A_39",
+      "GPIO_A_37"
+    ],
+    [
+      "AB19",
+      "GPIO_A_40",
+      "GPIO_A_38"
+    ],
+    [
+      "J8",
+      "GPIO_B_35",
+      "GPIO_B_19"
+    ],
+    [
+      "K8",
+      "GPIO_B_36",
+      "GPIO_B_20"
+    ],
+    [
+      "L1",
+      "GPIO_B_20",
+      "GPIO_B_24"
+    ],
+    [
+      "L2",
+      "GPIO_B_19",
+      "GPIO_B_23"
+    ],
+    [
+      "M3",
+      "GPIO_B_24",
+      "GPIO_B_28"
+    ],
+    [
+      "M4",
+      "GPIO_B_23",
+      "GPIO_B_27"
+    ]
+  ],
+  "gpio_candidate_changes": 41,
+  "preview_segments_by_layer": {
+    "F.Cu": 622,
+    "B.Cu": 260,
+    "In3.Cu": 227,
+    "In2.Cu": 273
+  },
+  "drc_issues": {
+    "courtyards_overlap:error": 28,
+    "skew_out_of_range:error": 8,
+    "via_dangling:warning": 61,
+    "track_dangling:warning": 199,
+    "isolated_copper:warning": 6,
+    "lib_footprint_issues:warning": 5,
+    "unconnected_items:error": 499
+  },
+  "first_round_track_strip_demand_mm2": {
+    "L1": 1504.08,
+    "L3": 8.7,
+    "L4": 425.92,
+    "L6": 980.12
+  },
+  "study_window_mm2": 7134,
+  "warning": "Reserved geometry is an optimistic upper bound: pads, vias, clearance, current, return path, tuning and local access have NOT been removed. Never compare it directly with track-strip demand.",
+  "j11_down_9_5mm_collisions": [
+    [
+      "U40",
+      21.746
+    ],
+    [
+      "U41",
+      14.937
+    ],
+    [
+      "C180",
+      14.909
+    ],
+    [
+      "U39",
+      10.56
+    ],
+    [
+      "U52",
+      9.563
+    ],
+    [
+      "C179",
+      7.604
+    ],
+    [
+      "R149",
+      1.454
+    ],
+    [
+      "F1",
+      0.933
+    ]
+  ],
+  "j11_original_center_mm": [
+    176.85,
+    115.52
+  ],
+  "j11_trial_center_mm": [
+    176.85,
+    125.02
+  ]
+}

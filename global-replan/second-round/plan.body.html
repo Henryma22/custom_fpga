@@ -1,0 +1,70 @@
+<div id="root"></div>
+<script type="text/jsx">
+const d = data;
+const layers = [
+  { id:'L1', native:'F.Cu', caption:'Top · local escape and short high-speed lanes', note:'Gross area is not routing capacity; protect DDR/PCIe return paths.', line:['J5','J10','J13','J6','U2','J11','J12','J8'] },
+  { id:'L3', native:'In2.Cu', caption:'Power plane · conditional signal windows', note:'Existing power zones mask 4912 mm²; remaining windows need PDN and return-path review.', line:[] },
+  { id:'L4', native:'In3.Cu', caption:'Inner signal · BGA escape and lane sharing', note:'Reserve south PCIe, east DDR and separated GPIO; power/return unverified.', line:['J12','J11','J8','J7','U2'] },
+  { id:'L6', native:'B.Cu', caption:'Bottom · GPIO and auxiliary routes', note:'Keep PCIe separate from SFP and stop southeast GPIO at J15 input.', line:['J11','J12','J8','J7','J6'] },
+];
+const names = ['GPIO A','GPIO B','DDR','HDMI','PCIe/GTP','ETH','SFP','USB/Control','Power/GND','Other/NC','USB-C data','USB-A','SD/QSPI','U1 escape','U1 south escape','Aux/power','Power ingress'];
+const colors = Object.fromEntries(names.map((name,i)=>[name,chartColors[i % chartColors.length]]));
+const normalize = (name) => name === 'PCIe' ? 'PCIe/GTP' : name === 'USB-C data' ? 'USB/Control' : name === 'Power ingress' || name === 'Aux/power' ? 'Power/GND' : name;
+const tone = name => colors[normalize(name)] || chartColors[8];
+const positions = Object.fromEntries(d.placement.map(p=>[p.ref,p]));
+const sites = {J5:'USB-C',J10:'HDMI',J13:'USB-A',J6:'ETH',J12:'GPIO B',J11:'GPIO A',J7:'PCIe',J8:'SFP',J9:'SFP',J15:'Power input',J3:'SD',U2:'DDR',U1:'U1'};
+const budgets = Object.fromEntries(layers.map(l=>[l.id,{
+  upper:d.cells.filter(c=>c.layer===l.id).reduce((n,c)=>n+Number(c.signal_reserved_mm2_upper_bound),0),
+  power:d.cells.filter(c=>c.layer===l.id).reduce((n,c)=>n+Number(c.power_zone_mm2),0),
+  trial:d.audit.preview_segments_by_layer[l.native] || 0,
+  old:d.audit.first_round_track_strip_demand_mm2[l.id],
+}]));
+function LayerMap({spec}) {
+  const cells=d.cells.filter(c=>c.layer===spec.id);
+  const power=d.zones.filter(z=>z.layer===spec.native);
+  const origin=positions.U1;
+  return <Card><CardBody>
+    <div className="flex items-center justify-between gap-2"><Text weight="semibold">{spec.id} · {spec.native}</Text><Badge>{spec.id==='L3'?'Conditional':'Proposed zone'}</Badge></div>
+    <Text size={12} className="text-secondary">{spec.caption}</Text>
+    <svg viewBox="97 49 106 104" className="w-full" role="img" aria-label={`${spec.id} PCB functional zone plan`}>
+      <rect x="100" y="52" width="99" height="98" rx="5" fill="none" stroke="currentColor" strokeWidth=".32" />
+      {cells.map(c=><g key={c.cell}><rect x={c.x_min_mm} y={c.y_min_mm} width={Number(c.x_max_mm)-Number(c.x_min_mm)} height={Number(c.y_max_mm)-Number(c.y_min_mm)} fill={tone(c.owner)} fillOpacity=".20" stroke="currentColor" strokeOpacity=".22" strokeWidth=".12" />
+        <text x={(Number(c.x_min_mm)+Number(c.x_max_mm))/2} y={(Number(c.y_min_mm)+Number(c.y_max_mm))/2} textAnchor="middle" dominantBaseline="central" fontSize="1.6" fill="currentColor">{c.owner.replace('U1 south escape','U1 south').replace('U1 escape','U1 escape').replace('USB-C data','USB-C').replace('Power ingress','Power input').replace('Aux/power','Aux/power')}</text><title>{`${c.cell} ${c.owner}: ${c.signal_reserved_mm2_upper_bound} mm² gross bound；existing power zones ${c.power_zone_mm2} mm²`}</title></g>)}
+      {power.map((z,i)=><polygon key={i} points={z.xy.map(q=>q.join(',')).join(' ')} fill="currentColor" fillOpacity={spec.id==='L3'?'.40':'.20'} stroke="currentColor" strokeWidth=".09"><title>{`${z.net} existing power zone; recalculate after relocating components`}</title></polygon>)}
+      {spec.line.map(ref=>positions[ref] && <line key={ref} x1={origin.x} y1={origin.y} x2={positions[ref].x} y2={positions[ref].y} stroke={tone(sites[ref])} strokeWidth=".38" strokeDasharray="1 .6" strokeOpacity=".8"><title>{`Direction only U1 → ${ref}，NOT routed copper`}</title></line>)}
+      {d.placement.map(p=><g key={p.ref}><circle cx={p.x} cy={p.y} r={p.ref==='U1'?1.35:.67} fill={p.ref==='U1'?'currentColor':tone(sites[p.ref])} stroke="currentColor" strokeWidth=".12"/><text x={p.x+(p.ref==='J12'?2:-1)} y={p.y-1.1} fontSize="1.9" textAnchor="middle" fill="currentColor" stroke="none">{p.ref}</text><title>{`${p.ref} ${sites[p.ref]}：(${p.x}, ${p.y}) mm，trial PCB position`}</title></g>)}
+    </svg>
+    <Text size={11} className="text-secondary">Proposed gross bound {budgets[spec.id].upper.toFixed(0)} mm² · Legacy trace-strip demand {budgets[spec.id].old.toFixed(1)} mm² · Trial traces {budgets[spec.id].trial} segments</Text>
+    <Text size={11} className="text-secondary">{spec.note}</Text>
+  </CardBody></Card>;
+}
+function PinMap(){
+  const changed=d.pins.filter(p=>p.changed).length;
+  return <Card><CardBody>
+    <Text weight="semibold">U1 · All 484 physical balls by schematic function</Text>
+    <Text size={12} className="text-secondary">Color uses full-function schematic net names and physical -90° U1 orientation. Orange rings mark {changed} ball-net mismatches with the trial PCB, not approved pin swaps. Hover for ball and both nets.</Text>
+    <div className="flex flex-wrap gap-2 mt-3 mb-3">{names.slice(0,10).map(n=><span key={n} className="flex items-center gap-1 text-xs"><span style={{backgroundColor:tone(n),width:10,height:10,display:'inline-block',borderRadius:10}}></span>{n} {d.counts[n]||0}</span>)}</div>
+    <svg viewBox="138.6 86.2 20.8 20.8" className="w-full max-w-[650px]" role="img" aria-label="U1 22 by 22 ball grid; schematic net classes and trial PCB mismatches">
+      <rect x="139.85" y="87.45" width="18.3" height="18.3" rx=".6" fill="none" stroke="currentColor" strokeWidth=".13"/>
+      {d.pins.map(p=><g key={p.ball}><circle cx={p.x} cy={p.y} r=".22" fill={tone(p.group)} stroke={p.changed?'rgb(var(--text-orange))':'none'} strokeWidth={p.changed?'.115':0}/><title>{`${p.ball} · ${p.function}\nSchematic: ${p.baseline||'NC'}\nTrial PCB: ${p.preview||'NC'}${p.changed?'\nUnapproved mismatch; schematic/XDC not synchronized':''}`}</title></g>)}
+      <text x="139" y="86.7" fontSize=".38" fill="currentColor">U1 · top view</text>
+    </svg>
+    <Text size={12} className="text-secondary">GPIO A: 48 balls in bank 13. GPIO B: 48 balls in banks 34/35. Fixed-function PCIe/DDR pins stay; GPIO swaps require bank-voltage, VREF, SRCC, P/N, series-resistor and connector-order checks.</Text>
+  </CardBody></Card>;
+}
+function Plan(){
+ return <PageLayout title={d.title} subtitle="From the full-function netlist and s11v13 trial PCB. Zones and directions are proposals, not routed copper." themeToggle>
+  <div className="flex flex-col gap-4">
+    <BannerCard variant="warning" title="Not ready for production routing">L3 signal windows lack power/return-path approval. 41 GPIO balls differ from schematic/XDC. The trial PCB has 499 unconnected items and 28 courtyard conflicts.</BannerCard>
+    <Text weight="semibold">Four layers · PCB coordinates x ~100–199 mm / y ~52–150 mm</Text>
+    <Text size={12} className="text-secondary">Pastel cells are zone envelopes; dark overlay is existing non-ground power copper. Dashed lines show direction, NOT traces. L3 availability outside power zones is conditional; connector markers are existing trial positions, not relocated.</Text>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{layers.map(l=><LayerMap key={l.id} spec={l}/>)}</div>
+    <PinMap/>
+    <Text weight="semibold">Routing acceptance gates</Text>
+    <Text size={12} className="text-secondary">Confirm stackup and L3 power/signal borders. Relocate southeast power cluster and J11 surroundings as one assembly. Verify narrowest-cut lane capacity with real design rules and >=20% spare lanes. Synchronize 41 pins and XDC. Repeat whole-board route preview and native ERC/DRC plus SI/PDN.</Text>
+    <Footnote>Areas are gross bounds in a 7134 mm² study window per layer after subtracting old power polygons; pads, keepouts, vias and return paths are not deducted. Sources: full-function-baseline netlist; latest-preview PCB/DRC; second-round audit and reservations. Not manufacturing or SI sign-off.</Footnote>
+  </div>
+ </PageLayout>;
+}
+render(<Plan/>);
+</script>
