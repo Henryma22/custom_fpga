@@ -1,0 +1,479 @@
+(version 1)
+
+# Source EasyEDA rule values are mil, even when ruleContext.unit says mm.
+
+# Only source rules are transferred. Unsupported native categories and region boundary semantics require original EasyEDA checking.
+
+(rule "copperThickness1oz Track / Track"
+  (condition "(A.Type == 'Track') && (B.Type == 'Track')")
+  (constraint clearance (min 0.101998780mm)))
+
+(rule "copperThickness1oz SMD Pad / Track"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Track')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz SMD Pad / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz TH Pad / Track"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Track')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz TH Pad / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz TH Pad / TH Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz Via / Track"
+  (condition "(A.Type == 'Via') && (B.Type == 'Track')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz Via / SMD Pad"
+  (condition "(A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz Via / TH Pad"
+  (condition "(A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz Via / Via"
+  (condition "(A.Type == 'Via') && (B.Type == 'Via')")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "copperThickness1oz Zone / Track"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Track')")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz Zone / SMD Pad"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz Zone / TH Pad"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz Zone / Via"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Via')")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz Zone / Zone"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Zone')")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz edge / Track"
+  (condition "A.Type == 'Track'")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "copperThickness1oz hole / Track"
+  (condition "(A.Type == 'Track') && (B.Type == 'Via' || B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "copperThickness1oz edge / SMD Pad"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'SMD'")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "copperThickness1oz hole / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Via' || B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "copperThickness1oz edge / TH Pad"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "copperThickness1oz hole / TH Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Via' || B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "copperThickness1oz edge / Via"
+  (condition "A.Type == 'Via'")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "copperThickness1oz hole / Via"
+  (condition "(A.Type == 'Via') && (B.Type == 'Via' || B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "copperThickness1oz edge / Zone"
+  (condition "A.Type == 'Zone'")
+  (constraint edge_clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz hole / Zone"
+  (condition "(A.Type == 'Zone') && (B.Type == 'Via' || B.Type == 'Pad')")
+  (constraint hole_clearance (min 0.254000000mm)))
+
+(rule "copperThickness1oz"
+  (condition "A.Type == 'Track'")
+  (constraint track_width (min 0.127000000mm) (opt 0.254000000mm) (max 2.540000000mm)))
+
+(rule "viaSize diameter"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.399999000mm) (opt 0.400000000mm) (max 10.000000320mm)))
+
+(rule "viaSize drill"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.299999400mm) (opt 0.304998120mm) (max 6.299997560mm)))
+
+(rule "DDR_CLK_1080B"
+  (condition "A.Type == 'Track' && (A.NetName == 'DDR_CK_P' || A.NetName == 'DDR_CK_N')")
+  (constraint track_width (min 0.127000000mm) (opt 0.170180000mm) (max 0.208280000mm)))
+
+(rule "J7_CEM_EDGE_020 edge / Track"
+  (condition "(A.Type == 'Track') && ((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "J7_CEM_EDGE_020 hole / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "J7_CEM_EDGE_020 edge / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && ((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS')))")
+  (constraint edge_clearance (min 0.199999600mm)))
+
+(rule "J7_CEM_EDGE_020 hole / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "J7_CEM_EDGE_020 edge / TH Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && ((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "J7_CEM_EDGE_020 hole / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "J7_CEM_EDGE_020 edge / Via"
+  (condition "(A.Type == 'Via') && ((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "J7_CEM_EDGE_020 hole / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "J7_CEM_EDGE_020 edge / Zone"
+  (condition "(A.Type == 'Zone') && ((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS')))")
+  (constraint edge_clearance (min 0.254000000mm)))
+
+(rule "J7_CEM_EDGE_020 hole / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint hole_clearance (min 0.254000000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 edge / Track"
+  (condition "(A.Type == 'Track') && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 hole / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "U1_BGA_ROUTE_3P5 edge / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 hole / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "U1_BGA_ROUTE_3P5 edge / TH Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 hole / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "U1_BGA_ROUTE_3P5 edge / Via"
+  (condition "(A.Type == 'Via') && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 hole / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "U1_BGA_ROUTE_3P5 edge / Zone"
+  (condition "(A.Type == 'Zone') && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.254000000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 hole / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.101600000mm)))
+
+(rule "U1_BGA_NECK"
+  (condition "A.Type == 'Track' && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint track_width (min 0.101600000mm) (opt 0.127000000mm) (max 2.540000000mm)))
+
+(rule "U1_BGA_8_16 diameter"
+  (condition "A.Type == 'Via' && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint via_diameter (min 0.399999000mm) (opt 0.400000000mm) (max 10.000000320mm)))
+
+(rule "U1_BGA_8_16 drill"
+  (condition "A.Type == 'Via' && ((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE')))")
+  (constraint hole_size (min 0.199999600mm) (opt 0.203200000mm) (max 6.299997560mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 edge / Track"
+  (condition "(A.Type == 'Track') && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 hole / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 edge / SMD Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'SMD') && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 hole / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 edge / TH Pad"
+  (condition "(A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 hole / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 edge / Via"
+  (condition "(A.Type == 'Via') && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.299720000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 hole / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.175996600mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 edge / Zone"
+  (condition "(A.Type == 'Zone') && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint edge_clearance (min 0.254000000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 hole / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via' || B.Type == 'Pad')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint hole_clearance (min 0.101600000mm)))
+
+(rule "U1_BGA_NECK"
+  (condition "A.Type == 'Track' && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint track_width (min 0.101600000mm) (opt 0.127000000mm) (max 2.540000000mm)))
+
+(rule "U1_BGA_8_16 diameter"
+  (condition "A.Type == 'Via' && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint via_diameter (min 0.399999000mm) (opt 0.400000000mm) (max 10.000000320mm)))
+
+(rule "U1_BGA_8_16 drill"
+  (condition "A.Type == 'Via' && ((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE')))")
+  (constraint hole_size (min 0.199999600mm) (opt 0.203200000mm) (max 6.299997560mm)))
+
+(rule "Free six layer drill floor" (condition "A.Type == 'Via'") (constraint hole_size (min 0.3mm)))
+
+# Original EasyEDA DEFAULT DIFFER_ENTAIL: minimum gap 6 mil, max pair mismatch 10 mil.
+# 1080B-specific DIFFER_ENTAIL is not selected in original DIFF_PAIR selectors.
+(rule "Source default differential spacing"
+ (condition "A.inDiffPair('*')")
+ (constraint diff_pair_gap (min 0.1524mm)))
+# UG933 PS_DDR_VRP/VRN are separate DCI references.
+(rule "Source default differential pair skew"
+ (condition "A.inDiffPair('*') && A.NetName != 'DDR_VRP' && A.NetName != 'DDR_VRN'")
+ (constraint skew (max 0.254mm) (within_diff_pairs)))
+
+# Regional pair clearances sorted by value; later matching rule selects the larger source constraint.
+(rule "U1_BGA_ROUTE_3P5 Via / Track"
+  (condition "((A.Type == 'Via') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.088900000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Via / Track"
+  (condition "((A.Type == 'Via') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.088900000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Track / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 SMD Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Zone / Track"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Zone / Via"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Track / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 SMD Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Via / SMD Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Zone / Track"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Zone / Via"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.101600000mm)))
+
+(rule "J7_CEM_EDGE_020 Track / Track"
+  (condition "((A.Type == 'Track') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.101998780mm)))
+
+(rule "J7_CEM_EDGE_020 SMD Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 SMD Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 TH Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 TH Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 TH Pad / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 Via / Track"
+  (condition "((A.Type == 'Via') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 Via / SMD Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 Via / TH Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 Via / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 SMD Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 TH Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 TH Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 TH Pad / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Via / SMD Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Via / TH Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Via / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 SMD Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'SMD') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 TH Pad / Track"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 TH Pad / SMD Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 TH Pad / TH Pad"
+  (condition "((A.Type == 'Pad' && A.Pad_Type == 'Through-hole') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Via / TH Pad"
+  (condition "((A.Type == 'Via') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Via / Via"
+  (condition "((A.Type == 'Via') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.152001220mm)))
+
+(rule "J7_CEM_EDGE_020 Zone / Track"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Track')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "J7_CEM_EDGE_020 Zone / SMD Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "J7_CEM_EDGE_020 Zone / TH Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "J7_CEM_EDGE_020 Zone / Via"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Via')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "J7_CEM_EDGE_020 Zone / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Zone')) && (((A.Type == 'Track' && (A.Origin_X >= 112.7mm && A.Origin_X <= 147.625mm && A.Origin_Y >= 144.031mm && A.Origin_Y <= 151.524mm) && (A.End_X >= 112.7mm && A.End_X <= 147.625mm && A.End_Y >= 144.031mm && A.End_Y <= 151.524mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 112.7mm && A.Position_X <= 147.625mm && A.Position_Y >= 144.031mm && A.Position_Y <= 151.524mm)) || (A.Type == 'Zone' && A.enclosedByArea('J7_CEM_GOLDFINGERS'))) || ((B.Type == 'Track' && (B.Origin_X >= 112.7mm && B.Origin_X <= 147.625mm && B.Origin_Y >= 144.031mm && B.Origin_Y <= 151.524mm) && (B.End_X >= 112.7mm && B.End_X <= 147.625mm && B.End_Y >= 144.031mm && B.End_Y <= 151.524mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 112.7mm && B.Position_X <= 147.625mm && B.Position_Y >= 144.031mm && B.Position_Y <= 151.524mm)) || (B.Type == 'Zone' && B.enclosedByArea('J7_CEM_GOLDFINGERS'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Zone / SMD Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Zone / TH Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "U1_BGA_ROUTE_3P5 Zone / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Zone')) && (((A.Type == 'Track' && (A.Origin_X >= 139.348mm && A.Origin_X <= 158.652mm && A.Origin_Y >= 86.694mm && A.Origin_Y <= 106.506mm) && (A.End_X >= 139.348mm && A.End_X <= 158.652mm && A.End_Y >= 86.694mm && A.End_Y <= 106.506mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm)) || (A.Type == 'Zone' && A.enclosedByArea('U1_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 139.348mm && B.Origin_X <= 158.652mm && B.Origin_Y >= 86.694mm && B.Origin_Y <= 106.506mm) && (B.End_X >= 139.348mm && B.End_X <= 158.652mm && B.End_Y >= 86.694mm && B.End_Y <= 106.506mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)) || (B.Type == 'Zone' && B.enclosedByArea('U1_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Zone / SMD Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'SMD')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Zone / TH Pad"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Pad' && B.Pad_Type == 'Through-hole')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "DDR_BGA_ROUTE_3P5 Zone / Zone"
+  (condition "((A.Type == 'Zone') && (B.Type == 'Zone')) && (((A.Type == 'Track' && (A.Origin_X >= 162.72mm && A.Origin_X <= 172.88mm && A.Origin_Y >= 86.726mm && A.Origin_Y <= 102.474mm) && (A.End_X >= 162.72mm && A.End_X <= 172.88mm && A.End_Y >= 86.726mm && A.End_Y <= 102.474mm)) || ((A.Type == 'Pad' || A.Type == 'Via') && (A.Position_X >= 162.72mm && A.Position_X <= 172.88mm && A.Position_Y >= 86.726mm && A.Position_Y <= 102.474mm)) || (A.Type == 'Zone' && A.enclosedByArea('DDR0_BGA_ESCAPE'))) || ((B.Type == 'Track' && (B.Origin_X >= 162.72mm && B.Origin_X <= 172.88mm && B.Origin_Y >= 86.726mm && B.Origin_Y <= 102.474mm) && (B.End_X >= 162.72mm && B.End_X <= 172.88mm && B.End_Y >= 86.726mm && B.End_Y <= 102.474mm)) || ((B.Type == 'Pad' || B.Type == 'Via') && (B.Position_X >= 162.72mm && B.Position_X <= 172.88mm && B.Position_Y >= 86.726mm && B.Position_Y <= 102.474mm)) || (B.Type == 'Zone' && B.enclosedByArea('DDR0_BGA_ESCAPE'))))")
+  (constraint clearance (min 0.254000000mm)))
+
+(rule "JLC free six-layer inner hole to copper"
+ (layer inner)
+ (constraint hole_clearance (min 0.20mm)))
+
+# Ordinary POR native routing nominal only. Existing hard min/max/clearance/drill/annulus retained.
+(rule "POR5_native_nominal_7mil"
+ (condition "A.Type == 'Track' && (A.NetName == 'POR_CLK_DIV2' || A.NetName == 'POR_COUNT_SAMPLE' || A.NetName == 'POR_START_DONE' || A.NetName == 'POR_COUNT_CLR' || A.NetName == 'POR_COUNT_CANDIDATE')")
+ (constraint track_width (opt 0.1778mm)))
+
+# The intended SFP receptacle is inside its mating shield cage.
+(rule "SFP receptacle inside its cage"
+  (condition "(A.Reference == 'J8' && B.Reference == 'J9') || (A.Reference == 'J9' && B.Reference == 'J8')")
+  (constraint courtyard_clearance (min -1mm)))
+
+# Henry 2026-12-25: local BGA via pair drill web exception only.
+(rule "All mechanical drill webs 0.30mm"
+  (constraint hole_to_hole (min 0.30mm)))
+(rule "U1 BGA escape via-to-via drill web 0.25mm"
+  (condition "(A.Type == 'Via' && A.Position_X >= 139.348mm && A.Position_X <= 158.652mm && A.Position_Y >= 86.694mm && A.Position_Y <= 106.506mm) && (B.Type == 'Via' && B.Position_X >= 139.348mm && B.Position_X <= 158.652mm && B.Position_Y >= 86.694mm && B.Position_Y <= 106.506mm)")
+  (constraint hole_to_hole (min 0.25mm)))
