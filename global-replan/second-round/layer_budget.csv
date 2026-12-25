@@ -1,0 +1,57 @@
+zone,layer,legacy_track_strip_demand_mm2,proposed_gross_reserved_mm2_upper_bound,gross_difference_mm2_NOT_routable_margin,decision
+USB-C data,L1,53.59,560.0,506.41,STUDY ONLY; no validated capacity
+USB-C data,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+USB-C data,L4,0.0,560.0,560.0,STUDY ONLY; no validated capacity
+USB-C data,L6,70.53,560.0,489.47,STUDY ONLY; no validated capacity
+HDMI,L1,171.29,392.0,220.71,STUDY ONLY; no validated capacity
+HDMI,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+HDMI,L4,0.0,392.0,392.0,STUDY ONLY; no validated capacity
+HDMI,L6,41.22,392.0,350.78,STUDY ONLY; no validated capacity
+USB-A,L1,70.53,1148.0,1077.47,STUDY ONLY; no validated capacity
+USB-A,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+USB-A,L4,0.0,1051.93,1051.93,STUDY ONLY; no validated capacity
+USB-A,L6,35.27,1058.34,1023.07,STUDY ONLY; no validated capacity
+ETH,L1,110.84,336.0,225.16,STUDY ONLY; no validated capacity
+ETH,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+ETH,L4,3.66,313.66,310.0,STUDY ONLY; no validated capacity
+ETH,L6,64.58,336.0,271.42,STUDY ONLY; no validated capacity
+GPIO B,L1,221.67,782.0,560.33,STUDY ONLY; no validated capacity
+GPIO B,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+GPIO B,L4,234.95,782.0,547.05,STUDY ONLY; no validated capacity
+GPIO B,L6,59.08,778.88,719.8,STUDY ONLY; no validated capacity
+DDR,L1,131.45,483.0,351.55,STUDY ONLY; no validated capacity
+DDR,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+DDR,L4,13.28,483.0,469.72,STUDY ONLY; no validated capacity
+DDR,L6,48.09,483.0,434.91,STUDY ONLY; no validated capacity
+SD/QSPI,L1,32.06,276.0,243.94,STUDY ONLY; no validated capacity
+SD/QSPI,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+SD/QSPI,L4,0.0,276.0,276.0,STUDY ONLY; no validated capacity
+SD/QSPI,L6,36.18,276.0,239.82,STUDY ONLY; no validated capacity
+SFP,L1,52.21,1054.0,1001.79,STUDY ONLY; no validated capacity
+SFP,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+SFP,L4,29.77,550.74,520.97,STUDY ONLY; no validated capacity
+SFP,L6,33.89,622.51,588.62,STUDY ONLY; no validated capacity
+PCIe,L1,78.78,240.0,161.22,STUDY ONLY; no validated capacity
+PCIe,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+PCIe,L4,8.24,240.0,231.76,STUDY ONLY; no validated capacity
+PCIe,L6,83.36,240.0,156.64,STUDY ONLY; no validated capacity
+GPIO A,L1,207.47,879.0,671.53,STUDY ONLY; no validated capacity
+GPIO A,L3,8.7,0.0,-8.7,HOLD power plane; reroute legacy demand
+GPIO A,L4,63.2,879.0,815.8,STUDY ONLY; no validated capacity
+GPIO A,L6,92.97,879.0,786.03,STUDY ONLY; no validated capacity
+U1 escape,L1,,460.0,,STUDY ONLY; no validated capacity
+U1 escape,L3,,0.0,,HOLD power plane; reroute legacy demand
+U1 escape,L4,,330.66,,STUDY ONLY; no validated capacity
+U1 escape,L6,,405.2,,STUDY ONLY; no validated capacity
+U1 south escape,L1,,380.0,,STUDY ONLY; no validated capacity
+U1 south escape,L3,,0.0,,HOLD power plane; reroute legacy demand
+U1 south escape,L4,,293.25,,STUDY ONLY; no validated capacity
+U1 south escape,L6,,328.81,,STUDY ONLY; no validated capacity
+Aux/power,L1,346.71,0.0,-346.71,STUDY ONLY; no validated capacity
+Aux/power,L3,0.0,0.0,0.0,HOLD power plane; reroute legacy demand
+Aux/power,L4,72.82,408.0,335.18,STUDY ONLY; no validated capacity
+Aux/power,L6,405.33,408.0,2.67,STUDY ONLY; no validated capacity
+Power ingress,L1,,144.0,,STUDY ONLY; no validated capacity
+Power ingress,L3,,0.0,,HOLD power plane; reroute legacy demand
+Power ingress,L4,,144.0,,STUDY ONLY; no validated capacity
+Power ingress,L6,,144.0,,STUDY ONLY; no validated capacity
