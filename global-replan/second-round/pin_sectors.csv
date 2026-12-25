@@ -1,0 +1,28 @@
+schematic_group,physical_sector,ball_count,trial_net_mismatches
+DDR,N,1,0
+DDR,E,61,0
+ETH,N,15,0
+GPIO A,E,5,3
+GPIO A,S,43,19
+GPIO B,N,8,0
+GPIO B,W,40,19
+HDMI,N,12,0
+HDMI,W,20,0
+Other/NC,N,32,0
+Other/NC,E,27,0
+Other/NC,S,15,0
+Other/NC,W,12,0
+PCIe/GTP,N,1,0
+PCIe/GTP,E,1,0
+PCIe/GTP,S,20,0
+PCIe/GTP,W,4,0
+Power/GND,N,30,0
+Power/GND,E,21,0
+Power/GND,S,48,0
+Power/GND,W,35,0
+SFP,N,4,0
+SFP,S,5,0
+SFP,W,3,0
+USB/Control,N,19,0
+USB/Control,S,1,0
+USB/Control,W,1,0

@@ -1,0 +1,94 @@
+{
+  "source": "First-round corridors and s11v13 stored abstract routes/gates, not new routed copper",
+  "grid": "49 x 49 points, x=101+2i and y=53+2j mm, 2 mm pitch",
+  "first_round_used_edges": 4066,
+  "first_round_over_capacity": {
+    "L1": 7
+  },
+  "first_round_zero_spare": {
+    "L1": 332,
+    "L3": 3,
+    "L4": 3,
+    "L6": 184
+  },
+  "trial_route_requests": 661,
+  "trial_distinct_route_nets": 460,
+  "trial_used_gates": 4150,
+  "trial_capacity_overflows": 0,
+  "trial_zero_spare_gates_by_layer": {
+    "L6": 209,
+    "L1": 330,
+    "L4": 4,
+    "L3": 5
+  },
+  "trial_below_20pct_spare_gates_by_layer": {
+    "L6": 212,
+    "L1": 339,
+    "L4": 4,
+    "L3": 5
+  },
+  "trial_shared_below_20pct_by_layer": {
+    "L6": 37,
+    "L1": 99,
+    "L4": 2,
+    "L3": 2
+  },
+  "trial_shared_below_20pct_by_group": {
+    "FTDI": 7,
+    "HDMI": 21,
+    "ETH": 24,
+    "Aux": 55,
+    "GPIO_B": 15,
+    "USB-A": 6,
+    "SD": 9,
+    "QSPI": 3,
+    "SFP": 18,
+    "DDR": 16,
+    "GPIO_A": 26,
+    "PCIe": 4
+  },
+  "trial_shared_hotspots_by_cell": {
+    "R1C2": 13,
+    "R1C4": 11,
+    "R1C3": 28,
+    "R1C5": 1,
+    "R1C1": 4,
+    "R2C2": 17,
+    "R2C1": 9,
+    "R2C4": 16,
+    "R2C3": 1,
+    "R3C1": 2,
+    "R3C2": 6,
+    "R3C3": 15,
+    "R3C4": 11,
+    "R4C2": 1,
+    "R4C4": 2,
+    "board perimeter / outside study window": 3
+  },
+  "trial_single_lane_terminal_or_local_gates_at_full_occupancy": 420,
+  "trial_gates_full_shared": 128,
+  "trial_paths_layer_transitions": 332,
+  "trial_paths_layer_transitions_by_group": {
+    "Aux": 96,
+    "FTDI": 16,
+    "DDR": 27,
+    "ETH": 20,
+    "GPIO_A": 45,
+    "GPIO_B": 48,
+    "HDMI": 26,
+    "PCIe": 12,
+    "QSPI": 5,
+    "SD": 4,
+    "SFP": 17,
+    "USB-A": 16
+  },
+  "trial_model_route_edges_not_in_gate_table": 308,
+  "drc_missing_connection_items_by_net": {
+    "PWR_3V3_FB": 169,
+    "CORE_POR_SENSE": 2,
+    "AUX_POR_SENSE": 2,
+    "GND": 326
+  },
+  "drc_caveat": "Missing items may be truncated; zero listed signal items does not prove signal completion.",
+  "constraint_caveat": "20% spare is assessed only on SHARED used gates (>=2 routes). Single-lane endpoints require dedicated review. All untraversed channels and BGA local escapes are not modeled as proof of feasible rerouting."
+}

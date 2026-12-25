@@ -48,10 +48,11 @@ def main():
         if not isinstance(pad, list) or str(pad[0]) != 'pad': continue
         ball = str(pad[1]); px, py = get(pad, 'at')[1:3]
         original = u1[ball]['net']; candidate = get(pad, 'net')[1] if get(pad, 'net') else ''
-        pins.append({'ball':ball, 'x':round(core['x']+py,4), 'y':round(core['y']-px,4),
+        pins.append({'ball':ball, 'x':round(core['x']-py,4), 'y':round(core['y']+px,4),
                      'baseline':original,'preview':candidate,'function':u1[ball]['name'],
                      'group':category(original), 'changed':original != candidate})
     assert len(pins) == 484
+    assert any(p['ball']=='M19' and p['preview']=='DDR_A0' and (p['x'],p['y'])==(155.0,97.0) for p in pins)
     visible = ['J5','J10','J13','J6','J12','J11','J7','J8','J9','J15','J3','U1','U2']
     placement = [{k:footprints[ref][k] for k in ('ref','x','y','angle')}
                  for ref in visible if ref in footprints]
@@ -67,9 +68,13 @@ def main():
     rows = json.loads((HERE/'audit.json').read_text())
     import csv
     cells=list(csv.DictReader((HERE/'reservations.csv').open()))
+    convergence = json.loads((HERE/'convergence_summary.json').read_text())
+    with (HERE/'trunk_gates.csv').open() as stream:
+        trunk = list(csv.DictReader(stream))
     data={'title':'XC7Z015 Rev D · Four-layer layout plan', 'pins':pins,'placement':placement,
           'zones':zones,'cells':cells,'audit':rows,
-          'counts':dict(Counter(p['group'] for p in pins))}
+          'counts':dict(Counter(p['group'] for p in pins)),
+          'convergence':convergence,'trunk_hotspots':trunk}
     (HERE/'diagram_data.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     print('pin count',len(pins),'zone count',len(zones),'cells',len(cells))
 
