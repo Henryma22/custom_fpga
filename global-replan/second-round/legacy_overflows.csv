@@ -1,0 +1,8 @@
+layer,x1_mm,y1_mm,x2_mm,y2_mm,model_lanes,model_occupied,model_over,groups,planning_action
+L1,133,65,133,67,1,2,1,HDMI:2,Redesign/measure physical bottleneck before sharing this cut
+L1,157,69,159,69,1,2,1,Aux:2,Redesign/measure physical bottleneck before sharing this cut
+L1,157,69,157,71,2,3,1,USB-A:2;Aux:1,Redesign/measure physical bottleneck before sharing this cut
+L1,151,75,151,77,1,2,1,USB-A:2,Redesign/measure physical bottleneck before sharing this cut
+L1,151,77,151,79,1,2,1,USB-A:2,Redesign/measure physical bottleneck before sharing this cut
+L1,145,107,147,107,2,3,1,PCIe:2;Aux:1,Redesign/measure physical bottleneck before sharing this cut
+L1,153,107,155,107,7,8,1,GPIO_A:8,Redesign/measure physical bottleneck before sharing this cut

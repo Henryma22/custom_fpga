@@ -31,18 +31,19 @@ function LayerMap({spec}) {
       {cells.map(c=><g key={c.cell}><rect x={c.x_min_mm} y={c.y_min_mm} width={Number(c.x_max_mm)-Number(c.x_min_mm)} height={Number(c.y_max_mm)-Number(c.y_min_mm)} fill={tone(c.owner)} fillOpacity=".20" stroke="currentColor" strokeOpacity=".22" strokeWidth=".12" />
         <text x={(Number(c.x_min_mm)+Number(c.x_max_mm))/2} y={(Number(c.y_min_mm)+Number(c.y_max_mm))/2} textAnchor="middle" dominantBaseline="central" fontSize="1.6" fill="currentColor">{c.owner.replace('U1 south escape','U1 south').replace('U1 escape','U1 escape').replace('USB-C data','USB-C').replace('Power ingress','Power input').replace('Aux/power','Aux/power')}</text><title>{`${c.cell} ${c.owner}: ${c.signal_reserved_mm2_upper_bound} mm² gross bound；existing power zones ${c.power_zone_mm2} mm²`}</title></g>)}
       {power.map((z,i)=><polygon key={i} points={z.xy.map(q=>q.join(',')).join(' ')} fill="currentColor" fillOpacity={spec.id==='L3'?'.40':'.20'} stroke="currentColor" strokeWidth=".09"><title>{`${z.net} existing power zone; recalculate after relocating components`}</title></polygon>)}
+      {d.trunk_hotspots.filter(g=>g.layer===spec.id).map((g,i)=><circle key={`risk-${i}`} cx={(Number(g.x1_mm)+Number(g.x2_mm))/2} cy={(Number(g.y1_mm)+Number(g.y2_mm))/2} r=".34" fill="rgb(var(--text-red))" stroke="currentColor" strokeWidth=".08"><title>{`${g.layer} ${g.x1_mm},${g.y1_mm} to ${g.x2_mm},${g.y2_mm}: ${g.model_occupied}/${g.model_lanes} model lanes, need ${g.lanes_to_20pct_spare} additional lane(s) for 20% spare; ${g.groups}. Not measured physical capacity.`}</title></circle>)}
       {spec.line.map(ref=>positions[ref] && <line key={ref} x1={origin.x} y1={origin.y} x2={positions[ref].x} y2={positions[ref].y} stroke={tone(sites[ref])} strokeWidth=".38" strokeDasharray="1 .6" strokeOpacity=".8"><title>{`Direction only U1 → ${ref}，NOT routed copper`}</title></line>)}
       {d.placement.map(p=><g key={p.ref}><circle cx={p.x} cy={p.y} r={p.ref==='U1'?1.35:.67} fill={p.ref==='U1'?'currentColor':tone(sites[p.ref])} stroke="currentColor" strokeWidth=".12"/><text x={p.x+(p.ref==='J12'?2:-1)} y={p.y-1.1} fontSize="1.9" textAnchor="middle" fill="currentColor" stroke="none">{p.ref}</text><title>{`${p.ref} ${sites[p.ref]}：(${p.x}, ${p.y}) mm，trial PCB position`}</title></g>)}
     </svg>
-    <Text size={11} className="text-secondary">Proposed gross bound {budgets[spec.id].upper.toFixed(0)} mm² · Legacy trace-strip demand {budgets[spec.id].old.toFixed(1)} mm² · Trial traces {budgets[spec.id].trial} segments</Text>
-    <Text size={11} className="text-secondary">{spec.note}</Text>
+    <div><Text size={11} className="text-secondary">Proposed gross bound {budgets[spec.id].upper.toFixed(0)} mm² · Legacy trace-strip demand {budgets[spec.id].old.toFixed(1)} mm² · Trial traces {budgets[spec.id].trial} segments</Text></div>
+    <div><Text size={11} className="text-secondary">{spec.note}</Text></div>
   </CardBody></Card>;
 }
 function PinMap(){
   const changed=d.pins.filter(p=>p.changed).length;
   return <Card><CardBody>
-    <Text weight="semibold">U1 · All 484 physical balls by schematic function</Text>
-    <Text size={12} className="text-secondary">Color uses full-function schematic net names and physical -90° U1 orientation. Orange rings mark {changed} ball-net mismatches with the trial PCB, not approved pin swaps. Hover for ball and both nets.</Text>
+    <div><Text weight="semibold">U1 · All 484 physical balls by schematic function</Text></div>
+    <Text size={12} className="text-secondary">Color uses schematic net names and verified physical ball positions (M19 DDR_A0 at x=155, y=97 mm). Orange rings mark {changed} ball-net mismatches with the trial PCB, not approved pin swaps. Hover for ball and both nets.</Text>
     <div className="flex flex-wrap gap-2 mt-3 mb-3">{names.slice(0,10).map(n=><span key={n} className="flex items-center gap-1 text-xs"><span style={{backgroundColor:tone(n),width:10,height:10,display:'inline-block',borderRadius:10}}></span>{n} {d.counts[n]||0}</span>)}</div>
     <svg viewBox="138.6 86.2 20.8 20.8" className="w-full max-w-[650px]" role="img" aria-label="U1 22 by 22 ball grid; schematic net classes and trial PCB mismatches">
       <rect x="139.85" y="87.45" width="18.3" height="18.3" rx=".6" fill="none" stroke="currentColor" strokeWidth=".13"/>
@@ -57,12 +58,18 @@ function Plan(){
   <div className="flex flex-col gap-4">
     <BannerCard variant="warning" title="Not ready for production routing">L3 signal windows lack power/return-path approval. 41 GPIO balls differ from schematic/XDC. The trial PCB has 499 unconnected items and 28 courtyard conflicts.</BannerCard>
     <Text weight="semibold">Four layers · PCB coordinates x ~100–199 mm / y ~52–150 mm</Text>
-    <Text size={12} className="text-secondary">Pastel cells are zone envelopes; dark overlay is existing non-ground power copper. Dashed lines show direction, NOT traces. L3 availability outside power zones is conditional; connector markers are existing trial positions, not relocated.</Text>
+    <Text size={12} className="text-secondary">Pastel cells are zone envelopes; dark overlay is existing non-ground power copper. Red dots mark shared modeled gates below 20% spare (hover for detail). Dashed lines show direction, NOT traces. L3 availability outside power zones is conditional; connector markers are existing trial positions, not relocated.</Text>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{layers.map(l=><LayerMap key={l.id} spec={l}/>)}</div>
     <PinMap/>
+    <Text weight="semibold">Convergence replay · stored trial routes, not a new physical route</Text>
+    <Text size={12} className="text-secondary">The first-round model overflowed seven L1 cuts. The s11v13 replay contains 4,150 traversed planar gates with no model overflows, but 548 gates have zero spare lanes; 140 shared gates fail the 20% spare threshold. 420 fully occupied one-lane gates need endpoint-level review. The 308 model layer-change edges do not prove those transitions fit real via/return constraints.</Text>
+    <div className="flex flex-wrap gap-2">{Object.entries(d.convergence.trial_shared_below_20pct_by_layer).map(([layer,n])=><Badge key={layer}>{layer}: {n} shared low-spare gates</Badge>)}</div>
+    <Text size={12} className="text-secondary">Largest concentrations: R1C3 (north U1/USB-A, 28), R2C2 (west GPIO B, 17), R2C4 (east DDR, 16), R3C3 (south U1/GPIO A, 15). Counts are occupied 2 mm grid edges, not distinct nets. The first-round and s11v13 routes use different assignments: compare them as risk indicators, not cut-by-cut evidence of a fix.</Text>
+    <Table><TableHeader><TableRow><TableHead>Trial cut (mm)</TableHead><TableHead>Layer</TableHead><TableHead>Used / model lanes</TableHead><TableHead>Extra lanes for 20% spare</TableHead><TableHead>Groups</TableHead></TableRow></TableHeader><TableBody>{d.trunk_hotspots.slice(0,12).map((r,i)=><TableRow key={i}><TableCell>{r.x1_mm},{r.y1_mm} to {r.x2_mm},{r.y2_mm}</TableCell><TableCell>{r.layer}</TableCell><TableCell>{r.model_occupied} / {r.model_lanes}</TableCell><TableCell>{r.lanes_to_20pct_spare}</TableCell><TableCell>{r.groups}</TableCell></TableRow>)}</TableBody></Table>
+    <Text size={12} className="text-secondary">DRC lists 499 missing-connection items: GND 326, PWR_3V3_FB 169, CORE_POR_SENSE 2, AUX_POR_SENSE 2. Only four net names appear in this stored report; it cannot establish that other signal nets are fully connected. Neither L3 plane integrity nor 41 GPIO ball changes are approved.</Text>
     <Text weight="semibold">Routing acceptance gates</Text>
     <Text size={12} className="text-secondary">Confirm stackup and L3 power/signal borders. Relocate southeast power cluster and J11 surroundings as one assembly. Verify narrowest-cut lane capacity with real design rules and >=20% spare lanes. Synchronize 41 pins and XDC. Repeat whole-board route preview and native ERC/DRC plus SI/PDN.</Text>
-    <Footnote>Areas are gross bounds in a 7134 mm² study window per layer after subtracting old power polygons; pads, keepouts, vias and return paths are not deducted. Sources: full-function-baseline netlist; latest-preview PCB/DRC; second-round audit and reservations. Not manufacturing or SI sign-off.</Footnote>
+    <Footnote>Areas are gross bounds in a 7134 mm² study window per layer after subtracting old power polygons; pads, keepouts, vias and return paths are not deducted. Sources: full-function-baseline netlist; latest-preview PCB/DRC and stored s11v13 model; second-round audit, reservations and convergence replay. Model lanes do not include via, keepout, impedance, SI or PDN proof. Not manufacturing or SI sign-off.</Footnote>
   </div>
  </PageLayout>;
 }
